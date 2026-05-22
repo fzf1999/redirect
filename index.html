@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>提示</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#000;color:#fff;font-family:-apple-system,BlinkMacSystemFont,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;text-align:center;}
+.arrow{position:fixed;top:30px;right:20px;width:50px;height:50px;}
+.arrow::before{content:'';display:block;width:100%;height:100%;border-top:4px solid #07c160;border-right:4px solid #07c160;transform:rotate(45deg);animation:bounce 1.8s infinite;}
+@keyframes bounce{0%,100%{transform:rotate(45deg) translate(0,0);}50%{transform:rotate(45deg) translate(-12px,-12px);}}
+h1{font-size:22px;font-weight:600;margin-bottom:10px;}
+p{font-size:14px;color:#999;margin-bottom:30px;line-height:1.6;}
+.steps{background:#1a1a1a;border-radius:12px;padding:20px 28px;max-width:300px;width:100%;text-align:left;}
+.steps div{color:#ccc;font-size:14px;line-height:2.4;}
+.steps .num{display:inline-block;width:20px;height:20px;line-height:20px;background:#07c160;color:#fff;border-radius:50%;font-size:12px;text-align:center;margin-right:6px;}
+</style>
+</head>
+<body>
+<div class="arrow"></div>
+<h1>请在浏览器中打开</h1>
+<p>当前为微信内置浏览器<br>部分功能可能受限</p>
+<div class="steps">
+    <div><span class="num">1</span> 点击右上角 <b>···</b></div>
+    <div><span class="num">2</span> 选择 <b>「在浏览器中打开」</b></div>
+</div>
+<script>
+// 非微信环境 → 检测浏览器 → 跳转
+if (!/MicroMessenger/i.test(navigator.userAgent)) {
+    var ua = navigator.userAgent.toLowerCase();
+    if (ua.indexOf('qqbrowser') > -1 || ua.indexOf('mqqbrowser') > -1) {
+        document.body.innerHTML = '' +
+            '<div style="background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:30px;text-align:center;font-family:sans-serif;">' +
+            '<h1 style="font-size:20px;margin-bottom:10px;">请更换浏览器</h1>' +
+            '<p style="font-size:14px;color:#999;line-height:1.8;">当前为 QQ 浏览器，访问可能受限<br>请复制链接到系统浏览器中打开</p>' +
+            '<button onclick="navigator.clipboard.writeText(location.href);this.textContent=\'已复制\'" style="padding:13px 30px;background:#07c160;color:#fff;border:none;border-radius:8px;font-size:15px;cursor:pointer;">复制链接</button>' +
+            '</div>';
+    } else {
+        window.location.replace('https://www.hmefzf.com/hme/index.asp');
+    }
+}
+</script>
+</body>
+</html>
